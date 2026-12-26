@@ -21,3 +21,5 @@
 ## 相关论文
 
 [Dynamic Convolution](https://arxiv.org/abs/1912.03458)　·　[WeightNet](https://arxiv.org/abs/2007.11823)
+
+通过 `MOE_ROOT` 指定实验根目录，`MOE_DATA` 指向 CIFAR 数据。默认使用仓库及其 `data/` 目录。权重写入 `$MOE_ROOT/checkpoints`。使用 `CUDA_VISIBLE_DEVICES=1 python train_moe_dynamic.py` 选择第二张 GPU，或设置 `MOE_USE_CUDA=0` 走 CPU 路径。

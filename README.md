@@ -21,3 +21,5 @@ Check the data path and device in the [dynamic configuration](config/config_moe_
 ## Related papers
 
 [Dynamic Convolution](https://arxiv.org/abs/1912.03458)　·　[WeightNet](https://arxiv.org/abs/2007.11823)
+
+Set `MOE_ROOT` to the experiment directory and `MOE_DATA` to the CIFAR directory. Defaults are the repository and its `data/` folder. Checkpoints go under `$MOE_ROOT/checkpoints`. Use `CUDA_VISIBLE_DEVICES=1 python train_moe_dynamic.py` to select the second GPU or set `MOE_USE_CUDA=0` for the CPU path.

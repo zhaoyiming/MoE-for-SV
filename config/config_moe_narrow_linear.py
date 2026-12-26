@@ -1,14 +1,16 @@
+from . import runtime
+
 class Config(object):
 
     # system sets
-    USE_CUDA=True
+    USE_CUDA = runtime.USE_CUDA
     RESUME=False
     # RESUME=True
     
 
     #  Path
-    source_path="/apdcephfs/private_maximuszhao/moe_new"
-    data_path= source_path + "/data"
+    source_path = str(runtime.ROOT)
+    data_path = str(runtime.DATA)
     save_dir = source_path + '/checkpoints/resnet110_moe_narrow_linear'
 
     path_checkpoint = save_dir+"/model.th"  # 断点路径
