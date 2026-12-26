@@ -1,22 +1,23 @@
-# MoE-for-SV
-Implement for MoE in SV region
+# MoE for speaker verification
 
-Implement two dynamic network, which is similar to a speical MoE, enabling conv layer to effectively utilize its parameters.
+**English** · [简体中文](README_zh.md)
 
-reference:
-1. Dynamic conv https://link.zhihu.com/?target=https%3A//arxiv.org/abs/1912.03458
+Explore how input-dependent convolutions route different examples through a mixture of experts. This repository includes speaker-verification research experiments and a CIFAR-10 training example using ResNet-56.
 
-2. WeightNet https://link.zhihu.com/?target=https%3A//arxiv.org/abs/2007.11823
+[Models](models/)　·　[Configurations](config/)　·　[Visualizations](show/)
 
-config: setting files 
+<p align="center"><img src="show/01_gray.jpg" alt="Expert-weight visualization from the archived experiment" width="500"></p>
 
-models: model
+## Follow one experiment
 
-show: visualization of MoE result
+| Topic | Files |
+| --- | --- |
+| Dynamic convolution | [train_moe_dynamic.py](train_moe_dynamic.py) · [resnet56_dynamic.py](models/resnet56_dynamic.py) |
+| Conditional convolution | [train_moe_cond.py](train_moe_cond.py) · [condconv.py](models/condconv.py) |
+| Visualization | [draw.py](draw.py) · [show/](show/) |
 
-train*: different experiments
+Check the data path and device in the [dynamic configuration](config/config_moe_dynamic.py). Match each training script to the configuration it imports.
 
-The image shows the parameters used to a network trained using MoE dynamics while maintaining similar performance.
+## Related papers
 
-![Image text](https://github.com/zhaoyiming/MoE-for-SV/blob/main/show/01_gray.jpg)
-
+[Dynamic Convolution](https://arxiv.org/abs/1912.03458)　·　[WeightNet](https://arxiv.org/abs/2007.11823)
